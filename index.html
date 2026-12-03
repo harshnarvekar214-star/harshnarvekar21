@@ -1,387 +1,790 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Aayushri ✨ | From Harsh</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <title>For Aayushri ✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Canvas Confetti for celebrations -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            blush: {
-              50: '#fff5f7',
-              100: '#ffe3ea',
-              200: '#ffc6d5',
-              300: '#ff9bb5',
-              400: '#ff648e',
-              500: '#f43f72',
-              600: '#e11d58',
-            },
-            twilight: {
-              800: '#2d1b4e',
-              900: '#1c1033',
-              950: '#120924',
-            }
-          },
-          animation: {
-            'float': 'float 5s ease-in-out infinite',
-            'float-slow': 'float 7s ease-in-out infinite',
-            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-            'wiggle': 'wiggle 1s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-12px)' },
-            },
-            pulseGlow: {
-              '0%, 100%': { boxShadow: '0 0 20px rgba(244, 63, 114, 0.35)' },
-              '50%': { boxShadow: '0 0 38px rgba(244, 63, 114, 0.65)' },
-            },
-            wiggle: {
-              '0%, 100%': { transform: 'rotate(-2deg)' },
-              '50%': { transform: 'rotate(2deg)' },
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Custom Glassmorphism & Dreamy Sunset Gradient Background */
+    :root {
+      --bg: #fff8fa;
+      --surface: #ffffff;
+      --surface-soft: #fff0f5;
+      --text: #221622;
+      --muted: #685567;
+      --accent: #e11d74;
+      --accent-dark: #be125f;
+      --accent-soft: #ffe1ef;
+      --border: #f3d5e3;
+      --shadow: 0 14px 36px rgba(136, 24, 78, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: linear-gradient(135deg, #fff5f7 0%, #fde8ef 35%, #f3e8ff 70%, #ede9fe 100%);
-      color: #271838;
-      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #ffe8f2 0%, var(--bg) 48%, #f8f2ff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
     }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 20px 45px -15px rgba(131, 56, 118, 0.14);
+    h1, h2, h3, .quote-text {
+      font-family: 'Fraunces', Georgia, serif;
     }
 
-    .glass-dark {
-      background: linear-gradient(145deg, rgba(36, 20, 66, 0.94), rgba(55, 27, 92, 0.92));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 25px 50px -12px rgba(28, 16, 51, 0.45);
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
     }
 
-    /* Floating Background Particles */
-    .particle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.45;
-      animation: driftUp linear infinite;
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(34, 22, 34, 0.05);
+      margin-bottom: 32px;
     }
 
-    @keyframes driftUp {
-      0% {
-        transform: translateY(105vh) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.5;
-      }
-      85% {
-        opacity: 0.45;
-      }
-      100% {
-        transform: translateY(-10vh) rotate(360deg) scale(1.1);
-        opacity: 0;
-      }
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent-dark);
+      text-decoration: none;
     }
 
-    /* Ice Cream Scoop Animations */
-    .scoop-transition {
-      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
-    .bite-pop {
-      animation: bitePop 0.35s ease-out;
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
     }
 
-    @keyframes bitePop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.08) rotate(-3deg); }
-      100% { transform: scale(1) rotate(0deg); }
+    .nav-links a:hover {
+      color: var(--accent);
     }
 
-    /* Floating Heart Popups */
-    .floating-toast {
-      animation: floatFade 2.2s ease-out forwards;
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
     }
 
-    @keyframes floatFade {
-      0% { opacity: 0; transform: translateY(10px) scale(0.9); }
-      20% { opacity: 1; transform: translateY(0px) scale(1); }
-      80% { opacity: 1; transform: translateY(-18px) scale(1); }
-      100% { opacity: 0; transform: translateY(-32px) scale(0.95); }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p.lead {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .compliment-card {
+      background: linear-gradient(135deg, #fff2f8 0%, #f9f0ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .compliment-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .quote-text {
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(225, 29, 116, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    .reaction-note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      min-height: 22px;
+    }
+
+    /* Sections */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Timeline / Story */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .story-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .story-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .story-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .story-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .stat-box:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .stat-val {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--accent-dark);
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Ice Cream Parlor */
+    .ice-cream-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cone-stage {
+      background: linear-gradient(180deg, #fff5fa 0%, #fffaf2 100%);
+      border: 1px dashed #e7b5cb;
+      border-radius: 22px;
+      padding: 24px 16px;
+      text-align: center;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .scoops-stack {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      margin-bottom: -6px;
+      z-index: 2;
+    }
+
+    .scoop {
+      width: 112px;
+      height: 54px;
+      border-radius: 56px 56px 24px 24px;
+      margin-top: -14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #221622;
+      box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .scoop.eaten {
+      transform: scale(0.6) translateY(12px);
+      opacity: 0.18;
+    }
+
+    .toppings-badge {
+      font-size: 1.05rem;
+      min-height: 26px;
+      margin-bottom: 4px;
+      letter-spacing: 3px;
+    }
+
+    .cone {
+      width: 0;
+      height: 0;
+      border-left: 52px solid transparent;
+      border-right: 52px solid transparent;
+      border-top: 108px solid #d9934b;
+      position: relative;
+      filter: drop-shadow(0 6px 10px rgba(138, 82, 26, 0.18));
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .cone.eaten {
+      opacity: 0.2;
+      transform: scale(0.85);
+    }
+
+    .controls-group {
+      margin-bottom: 16px;
+    }
+
+    .controls-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Sleep Promise */
+    .promise-box {
+      background: linear-gradient(135deg, #1b1736 0%, #2d1b4e 100%);
+      color: #f8f6ff;
+      border-radius: 22px;
+      padding: 26px 22px;
+    }
+
+    .promise-box p.sub {
+      color: #d6ccef;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .promise-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    select.bedtime-select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    select.bedtime-select option {
+      color: #1b1736;
+    }
+
+    .promise-status {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-blush-200 selection:text-blush-900 relative">
-
-  <!-- Ambient Floating Particles Container -->
-  <div id="ambient-particles" aria-hidden="true"></div>
-
-  <!-- Top Subtle Floating Nav -->
-  <header class="sticky top-3 z-40 px-4">
-    <nav class="max-w-3xl mx-auto glass-card rounded-full px-5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-medium text-purple-950/80">
-      <a href="#top" class="font-serif italic font-bold text-base sm:text-lg text-blush-600 flex items-center gap-1.5">
-        <span>✨</span> Aayushri
-      </a>
-      <div class="flex items-center gap-3 sm:gap-5">
-        <a href="#story" class="hover:text-blush-600 transition-colors">Our Story</a>
-        <a href="#icecream" class="hover:text-blush-600 transition-colors">Ice Cream 🍦</a>
-        <a href="#sleep" class="hover:text-blush-600 transition-colors">Sleep Promise 🌙</a>
-        <a href="#note" class="hover:text-blush-600 transition-colors">From Harsh</a>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="#top">✨ Aayushri</a>
+      <div class="nav-links">
+        <a href="#story">9 Years Later</a>
+        <a href="#ice-cream">Ice Cream 🍦</a>
+        <a href="#sleep-promise">Sleep Promise 🌙</a>
       </div>
     </nav>
-  </header>
 
-  <main id="top" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-16 sm:space-y-24">
-
-    <!-- 1. HERO SECTION -->
-    <section class="text-center pt-6 sm:pt-12">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 text-blush-600 text-xs sm:text-sm font-semibold shadow-sm mb-6 animate-float">
-        <span>🌸</span> Specially crafted for Aayushri Choudari
-      </div>
-
-      <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-purple-950 leading-tight mb-5">
-        Hey <span class="text-transparent bg-clip-text bg-gradient-to-r from-blush-500 via-pink-500 to-purple-600">Aayushri Choudari</span> ✨
-      </h1>
-
-      <p class="max-w-xl mx-auto text-base sm:text-lg text-purple-900/75 leading-relaxed mb-8">
-        Just a little corner on the internet dedicated to my favorite person to talk to every single day. No big reason—except you deserve something sweet today.
+    <header class="hero" id="top">
+      <span class="pill">Specially crafted for Aayushri Choudari</span>
+      <h1>Hey Aayushri Choudari ✨</h1>
+      <p class="lead">
+        Just a fun little page made for you—with your favorite ice cream to eat, a quick look back at how we reconnected, and a promise to actually get some sleep at night.
       </p>
 
-      <!-- Compliment Centerpiece Card -->
-      <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto relative overflow-hidden">
-        <div class="absolute -top-10 -right-10 w-36 h-36 bg-blush-200/50 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-10 -left-10 w-36 h-36 bg-purple-200/50 rounded-full blur-2xl pointer-events-none"></div>
-
-        <p class="text-xs uppercase tracking-widest text-blush-500 font-bold mb-3">Daily Reminder #1</p>
-        <blockquote class="font-serif italic text-2xl sm:text-4xl font-semibold text-purple-950 leading-snug mb-6">
-          “You are beautiful, and you know that as well.”
-        </blockquote>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button
-            id="blush-btn"
-            type="button"
-            class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gradient-to-r from-blush-500 to-pink-500 hover:from-blush-600 hover:to-pink-600 text-white font-semibold shadow-lg shadow-blush-500/30 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>Tap if you agree (or are blushing)</span>
-            <span>😌✨</span>
-          </button>
-        </div>
-
-        <!-- Dynamic Compliment Reaction Box -->
-        <div id="compliment-display" class="min-h-[2.25rem] mt-4 flex items-center justify-center">
-          <span class="text-xs sm:text-sm text-purple-800/60 italic">Go ahead, tap the button—don't be shy!</span>
-        </div>
+      <div class="compliment-card">
+        <div class="compliment-label">Daily Reminder</div>
+        <p class="quote-text">“You are beautiful, and you know that as well.”</p>
+        <button class="btn btn-primary" id="complimentBtn" type="button">
+          Tap if you agree (or are blushing) 😊
+        </button>
+        <div class="reaction-note" id="complimentNote"></div>
       </div>
-    </section>
+    </header>
 
-    <!-- 2. THE 9-YEAR STORY & 6-7 HOUR MARATHON -->
-    <section id="story" class="scroll-mt-24 space-y-8">
-      <div class="text-center max-w-2xl mx-auto">
-        <span class="text-xs font-bold uppercase tracking-widest text-purple-600">Plot Twist of the Year</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">
-          9 Years Later &amp; Zero Awkwardness
-        </h2>
-        <p class="text-sm sm:text-base text-purple-900/75 mt-2">
-          Funny how life works—we barely even spoke back then, and now talking to you is the best part of my day.
-        </p>
+    <section class="section" id="story">
+      <div class="section-head">
+        <h2>9 Years Later &amp; Zero Awkwardness</h2>
+        <p>Thanks for being my friend again—and honestly, a really great one at that 😄</p>
       </div>
 
-      <!-- Timeline Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Card 1 -->
-        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-          <div>
-            <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4">
-              🕰️
-            </div>
-            <span class="text-xs font-bold text-purple-500 uppercase tracking-wider">9 Years Ago</span>
-            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 mb-2">Strangers Who Knew Each Other</h3>
-            <p class="text-sm text-purple-900/75 leading-relaxed">
-              We were "friends" 9 years ago, even though we literally never even talked back then. Just two people passing by in the same chapter.
-            </p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-purple-100 text-xs font-semibold text-purple-600">
-            Status: Practically silent 🤫
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-blush-300/80 hover:-translate-y-1 transition-transform duration-300 relative">
-          <div class="absolute -top-3 right-5 bg-gradient-to-r from-blush-500 to-pink-500 text-white text-[11px] font-bold px-3 py-0.5 rounded-full shadow">
-            Iconic Moment 🔥
-          </div>
-          <div>
-            <div class="w-11 h-11 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center text-xl mb-4">
-              📞
-            </div>
-            <span class="text-xs font-bold text-blush-500 uppercase tracking-wider">The Reconnection</span>
-            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 mb-2">The 6–7 Hour Marathon</h3>
-            <p class="text-sm text-purple-900/75 leading-relaxed">
-              After all those years, we finally started talking—and somehow talked for <strong>almost 6 to 7 hours straight</strong> on our very first real catch-up!
-            </p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-blush-100 text-xs font-semibold text-blush-600">
-            Vibe match: 1000/10 ⚡
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-          <div>
-            <div class="w-11 h-11 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl mb-4">
-              💬
-            </div>
-            <span class="text-xs font-bold text-pink-500 uppercase tracking-wider">Right Now</span>
-            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 mb-2">Every Single Day</h3>
-            <p class="text-sm text-purple-900/75 leading-relaxed">
-              From not talking at all 9 years ago to talking every single day now. Honestly, catching up with you has easily become my favorite routine.
-            </p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-pink-100 text-xs font-semibold text-pink-600">
-            Streak: Unbroken ✨
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Vibe Check Stats Bar -->
-      <div class="glass-card rounded-3xl p-6 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <h3 class="font-serif text-xl font-bold text-purple-950">Our Official Vibe Check</h3>
-            <p class="text-xs sm:text-sm text-purple-800/70">Tap any stat to verify the math</p>
-          </div>
-          <button
-            id="vibe-boost-btn"
-            type="button"
-            class="self-start sm:self-auto px-4 py-2 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-bold transition-colors cursor-pointer"
-          >
-            ✨ Recalculate Chemistry
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-          <div class="p-4 rounded-2xl bg-white/70 border border-purple-100">
-            <div class="text-2xl sm:text-3xl font-extrabold text-blush-600">9 Yrs</div>
-            <div class="text-xs font-medium text-purple-900/70 mt-1">In the Making</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-white/70 border border-purple-100">
-            <div class="text-2xl sm:text-3xl font-extrabold text-purple-700">6–7 Hrs</div>
-            <div class="text-xs font-medium text-purple-900/70 mt-1">First Real Talk</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-white/70 border border-purple-100">
-            <div class="text-2xl sm:text-3xl font-extrabold text-pink-600">24/7</div>
-            <div class="text-xs font-medium text-purple-900/70 mt-1">Daily Chats</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-white/70 border border-purple-100">
-            <div id="chemistry-score" class="text-2xl sm:text-3xl font-extrabold text-amber-500">100%</div>
-            <div class="text-xs font-medium text-purple-900/70 mt-1">Effortless Vibe</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. INTERACTIVE ICE CREAM TREAT MAKER -->
-    <section id="icecream" class="scroll-mt-24">
-      <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-        <div class="text-center max-w-xl mx-auto mb-8">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2">
-            🍨 Virtual Ice Cream Parlor
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950">
-            Eat Your Ice Cream, Aayushri!
-          </h2>
-          <p class="text-sm sm:text-base text-purple-900/75 mt-2">
-            Since you love ice cream so much, Harsh made you a custom cone. Build your dream scoops, add toppings, and actually eat it!
+      <div class="story-grid">
+        <div class="story-card">
+          <div class="story-tag">9 Years Ago</div>
+          <h3>Barely Even Spoke</h3>
+          <p>
+            We knew each other 9 years ago, yet we didn’t really talk back then. Funny how two people can cross paths years ago without much conversation.
           </p>
         </div>
+        <div class="story-card">
+          <div class="story-tag">The Reconnection</div>
+          <h3>That 6–7 Hour Marathon</h3>
+          <p>
+            After so many years, we started talking again recently—and ended up talking for almost 6 to 7 hours straight on our first real catch-up after a long time.
+          </p>
+        </div>
+        <div class="story-card">
+          <div class="story-tag">Right Now</div>
+          <h3>Talking Every Day</h3>
+          <p>
+            From barely speaking 9 years ago to talking every single day now—really glad we got along so easily and became great friends again.
+          </p>
+        </div>
+      </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Left: Controls -->
-          <div class="lg:col-span-7 space-y-6">
-            <!-- Step 1: Scoops -->
-            <div>
-              <div class="flex items-center justify-between mb-2.5">
-                <label class="text-sm font-bold text-purple-950">1. Pick Your Flavors (Up to 3 Scoops)</label>
-                <button id="clear-scoops-btn" type="button" class="text-xs text-blush-600 hover:underline font-semibold cursor-pointer">
-                  Reset Cone
-                </button>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="flavor-buttons">
-                <button type="button" data-flavor="Strawberry" data-color="#ff85a1" data-highlight="#ffb3c6" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-pink-50 border border-pink-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
-                  <span class="w-5 h-5 rounded-full bg-[#ff85a1] shrink-0 border border-white shadow-inner"></span>
-                  <span class="text-xs font-bold text-purple-950">Strawberry</span>
-                </button>
-                <button type="button" data-flavor="Chocolate" data-color="#6f4e37" data-highlight="#9c6f4f" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-amber-50 border border-amber-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
-                  <span class="w-5 h-5 rounded-full bg-[#6f4e37] shrink-0 border border-white shadow-inner"></span>
-                  <span class="text-xs font-bold text-purple-950">Chocolate</span>
-                </button>
-                <button type="button" data-flavor="Vanilla Bean" data-color="#fff8e7" data-highlight="#ffffff" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-yellow-50 border border-yellow-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
-                  <span class="w-5 h-5 rounded-full bg-[#fff3d1] shrink-0 border border-amber-200 shadow-inner"></span>
-                  <span class="text-xs font-bold text-purple-950">Vanilla</span>
-                </button>
-                <button type="button" data-flavor="Alphonso Mango" data-color="#ffb703" data-highlight="#ffd166" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-orange-50 border border-orange-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
-                  <span class="w-5 h-5 rounded-full bg-[#ffb703] shrink-0 border border-white shadow-inner"></span>
-                  <span class="text-xs font-bold text-purple-950">Mango</span>
-                </button>
-                <button type="button" data-flavor="Butterscotch" data-color="#e09f3e" data-highlight="#f4c06d" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-amber-50 border border-amber-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
-                  <span class="w-5 h-5 rounded-full bg-[#e09f3e] shrink-0 border border-white shadow-inner"></span>
-                  <span class="text-xs font-bold text-purple-950">Butterscotch</span>
-                </button>
-                <button type="button" data-flavor="Mint Choco" data-color="#7ae582" data-highlight="#aef6b4" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-emerald-50 border border-emerald-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
-                  <span class="w-5 h-5 rounded-full bg-[#7ae582] shrink-0 border border-white shadow-inner"></span>
-                  <span class="text-xs font-bold text-purple-950">Mint Choco</span>
-                </button>
-              </div>
+      <div class="stats-row">
+        <div class="stat-box" onclick="showStatTip('9 years since back then, yet zero awkwardness when we started talking again.')">
+          <div class="stat-val">9 Yrs</div>
+          <div class="stat-lbl">Since back then</div>
+        </div>
+        <div class="stat-box" onclick="showStatTip('Almost 6–7 hours on our first long catch-up after so many years!')">
+          <div class="stat-val">~6–7 Hrs</div>
+          <div class="stat-lbl">First long talk</div>
+        </div>
+        <div class="stat-box" onclick="showStatTip('Talking every day now as great friends.')">
+          <div class="stat-val">Every Day</div>
+          <div class="stat-lbl">Daily catch-ups</div>
+        </div>
+      </div>
+      <div class="reaction-note" id="statTip"></div>
+    </section>
+
+    <section class="section" id="ice-cream">
+      <div class="section-head">
+        <h2>Ice Cream Time, Aayushri! 🍦</h2>
+        <p>Pick up to 3 scoops and toppings, then tap <strong>Eat Ice Cream</strong> to finish it bite by bite.</p>
+      </div>
+
+      <div class="ice-cream-layout">
+        <div class="cone-stage" aria-live="polite">
+          <div class="toppings-badge" id="toppingsDisplay"></div>
+          <div class="scoops-stack" id="scoopsStack"></div>
+          <div class="cone" id="coneEl"></div>
+        </div>
+
+        <div>
+          <div class="controls-group">
+            <span class="controls-label">1. Choose Flavors (Max 3 Scoops)</span>
+            <div class="chip-wrap" id="flavorChips">
+              <button class="chip" type="button" data-flavor="Strawberry" data-color="#ff8fb1">🍓 Strawberry</button>
+              <button class="chip" type="button" data-flavor="Chocolate" data-color="#8d5524">🍫 Chocolate</button>
+              <button class="chip" type="button" data-flavor="Vanilla" data-color="#fff3c4">🍦 Vanilla</button>
+              <button class="chip" type="button" data-flavor="Mango" data-color="#ffbe3b">🥭 Mango</button>
+              <button class="chip" type="button" data-flavor="Mint Choco" data-color="#7ce0c3">🌿 Mint Choco</button>
+              <button class="chip" type="button" data-flavor="Butterscotch" data-color="#f2b866">🍮 Butterscotch</button>
             </div>
+          </div>
 
-            <!-- Step 2: Toppings -->
-            <div>
-              <label class="block text-sm font-bold text-purple-950 mb-2.5">2. Add Extra Sweetness</label>
-              <div class="flex flex-wrap gap-2" id="topping-buttons">
-                <button type="button" data-topping="sprinkles" class="topping-btn px-3.5 py-2 rounded-full bg-white/80 border border-purple-200 text-xs font-bold text-purple-900 hover:bg-blush-50 transition-all cursor-pointer">
-                  🌈 Rainbow Sprinkles
-                </button>
-                <button type="button" data-topping="chocochips" class="topping-btn px-3.5 py-2 rounded-full bg-white/80 border border-purple-200 text-xs font-bold text-purple-900 hover:bg-blush-50 transition-all cursor-pointer">
-                  🍫 Choco Chips
-                </button>
-                <button type="button" data-topping="cherry" class="topping-btn px-3.5 py-2 rounded-full bg-white/80 border border-purple-200 text-xs font-bold text-purple-900 hover:bg-blush-50 transition-all cursor-pointer">
-                  🍒 Cherry on Top
-                </button>
-                <button type="button" data-topping="caramel" class="topping-btn px-3.5 py-2 rounded-full bg-white/80 border border-purple-200 text-xs font-bold text-purple-900 hover:bg-blush-50 transition-all cursor-pointer">
-                  🍯 Caramel Drizzle
-                </button>
-              </div>
+          <div class="controls-group">
+            <span class="controls-label">2. Add Toppings</span>
+            <div class="chip-wrap" id="toppingChips">
+              <button class="chip" type="button" data-topping="🌈">🌈 Sprinkles</button>
+              <button class="chip" type="button" data-topping="🍫">🍫 Choco Chips</button>
+              <button class="chip" type="button" data-topping="🍒">🍒 Cherry</button>
+              <button class="chip" type="button" data-topping="🍯">🍯 Caramel</button>
             </div>
+          </div>
 
-            <!-- Step 3: Eat Action -->
-            <div class="pt-2">
+          <div class="action-row">
+            <button class="btn btn-primary" id="eatBtn" type="button">😋 Eat Ice Cream</button>
+            <button class="btn btn-secondary" id="newConeBtn" type="button">🔄 Fresh Cone</button>
+          </div>
+
+          <div class="status-banner" id="iceCreamStatus">
+            Start with a Strawberry &amp; Mango cone or tap any flavor above!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sleep-promise">
+      <div class="promise-box">
+        <span class="pill" style="background: rgba(255,255,255,0.16); color: #fff;">Night Owl Check</span>
+        <h2 style="font-size: clamp(1.45rem, 3vw, 1.9rem); margin-bottom: 8px;">Make Your Sleep Promise 🌙</h2>
+        <p class="sub">
+          Since you don’t sleep at night easily, pick a target time and make an official sleep promise right here.
+        </p>
+
+        <div class="promise-controls">
+          <label for="bedtimeSelect" style="font-weight: 600; font-size: 0.9rem;">Target sleep time:</label>
+          <select id="bedtimeSelect" class="bedtime-select">
+            <option value="11:30 PM">11:30 PM</option>
+            <option value="12:00 AM" selected>12:00 AM (Midnight)</option>
+            <option value="12:30 AM">12:30 AM</option>
+            <option value="1:00 AM">1:00 AM</option>
+          </select>
+          <button class="btn btn-primary" id="promiseBtn" type="button">🤝 I Promise to Sleep</button>
+        </div>
+
+        <div class="promise-status" id="promiseStatus">
+          Promise status: <strong>Pending</strong> — Aayushri hasn’t locked in her sleep promise yet!
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made for Aayushri Choudari • Good friends after 9 years ✨
+    </footer>
+  </div>
+
+  <script>
+    // Compliment button
+    const complimentBtn = document.getElementById('complimentBtn');
+    const complimentNote = document.getElementById('complimentNote');
+    let complimentClicks = 0;
+
+    complimentBtn.addEventListener('click', () => {
+      complimentClicks += 1;
+      const messages = [
+        'Official record: You are beautiful, and you know that as well 😊✨',
+        'No denying it now—plus thanks for being such a great friend again 😄',
+        '100% verified. Now go grab some ice cream!'
+      ];
+      complimentNote.textContent = messages[(complimentClicks - 1) % messages.length];
+    });
+
+    // Stat tip helper
+    function showStatTip(text) {
+      document.getElementById('statTip').textContent = text;
+    }
+
+    // Ice cream builder & eating mechanic
+    const flavorChips = document.querySelectorAll('#flavorChips .chip');
+    const toppingChips = document.querySelectorAll('#toppingChips .chip');
+    const scoopsStack = document.getElementById('scoopsStack');
+    const toppingsDisplay = document.getElementById('toppingsDisplay');
+    const coneEl = document.getElementById('coneEl');
+    const eatBtn = document.getElementById('eatBtn');
+    const newConeBtn = document.getElementById('newConeBtn');
+    const iceCreamStatus = document.getElementById('iceCreamStatus');
+
+    let selectedFlavors = [
+      { flavor: 'Strawberry', color: '#ff8fb1' },
+      { flavor: 'Mango', color: '#ffbe3b' }
+    ];
+    let selectedToppings = ['🍒'];
+    let biteIndex = 0;
+
+    function syncChipStates() {
+      flavorChips.forEach((chip) => {
+        const active = selectedFlavors.some((f) => f.flavor === chip.dataset.flavor);
+        chip.classList.toggle('active', active);
+      });
+      toppingChips.forEach((chip) => {
+        const active = selectedToppings.includes(chip.dataset.topping);
+        chip.classList.toggle('active', active);
+      });
+    }
+
+    function renderCone() {
+      scoopsStack.innerHTML = '';
+      toppingsDisplay.textContent = selectedToppings.join(' ');
+      coneEl.classList.toggle('eaten', biteIndex > selectedFlavors.length && selectedFlavors.length > 0);
+
+      if (selectedFlavors.length === 0) {
+        iceCreamStatus.textContent = 'Pick at least one flavor to build your cone!';
+        return;
+      }
+
+      selectedFlavors.forEach((item, idx) => {
+        const scoop = document.createElement('div');
+        scoop.className = 'scoop';
+        if (idx < biteIndex) {
+          scoop.classList.add('eaten');
+        }
+        scoop.style.backgroundColor = item.color;
+        scoop.textContent = item.flavor;
+        scoopsStack.appendChild(scoop);
+      });
+
+      if (biteIndex === 0) {
+        iceCreamStatus.textContent = `Ready to eat: ${selectedFlavors.map((f) => f.flavor).join(' + ')}!`;
+      } else if (biteIndex < selectedFlavors.length) {
+        const eatenFlavor = selectedFlavors[biteIndex - 1].flavor;
+        iceCreamStatus.textContent = `Yum! You just ate the ${eatenFlavor} scoop. Keep going! 🍨`;
+      } else if (biteIndex === selectedFlavors.length) {
+        iceCreamStatus.textContent = 'All scoops eaten! Tap "Eat Ice Cream" one more time for the crunchy cone!';
+      } else {
+        iceCreamStatus.textContent = 'Done! Every single bite of that ice cream is eaten 😋✨';
+      }
+    }
+
+    flavorChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const flavor = chip.dataset.flavor;
+        const color = chip.dataset.color;
+        const exists = selectedFlavors.some((f) => f.flavor === flavor);
+
+        biteIndex = 0;
+        if (exists) {
+          selectedFlavors = selectedFlavors.filter((f) => f.flavor !== flavor);
+        } else {
+          if (selectedFlavors.length >= 3) {
+            selectedFlavors.shift();
+          }
+          selectedFlavors.push({ flavor, color });
+        }
+        syncChipStates();
+        renderCone();
+      });
+    });
+
+    toppingChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const topping = chip.dataset.topping;
+        if (selectedToppings.includes(topping)) {
+          selectedToppings = selectedToppings.filter((t) => t !== topping);
+        } else {
+          selectedToppings.push(topping);
+        }
+        syncChipStates();
+        renderCone();
+      });
+    });
+
+    eatBtn.addEventListener('click', () => {
+      if (selectedFlavors.length === 0) {
+        iceCreamStatus.textContent = 'Choose a scoop first so you have ice cream to eat!';
+        return;
+      }
+      if (biteIndex <= selectedFlavors.length) {
+        biteIndex += 1;
+        renderCone();
+      } else {
+        iceCreamStatus.textContent = 'You already finished it all! Hit "Fresh Cone" for another one.';
+      }
+    });
+
+    newConeBtn.addEventListener('click', () => {
+      biteIndex = 0;
+      renderCone();
+      iceCreamStatus.textContent = 'Fresh cone served! Enjoy your ice cream 🍦';
+    });
+
+    syncChipStates();
+    renderCone();
+
+    // Sleep promise logic
+    const promiseBtn = document.getElementById('promiseBtn');
+    const bedtimeSelect = document.getElementById('bedtimeSelect');
+    const promiseStatus = document.getElementById('promiseStatus');
+    let promised = false;
+
+    promiseBtn.addEventListener('click', () => {
+      promised = !promised;
+      const time = bedtimeSelect.value;
+      if (promised) {
+        promiseBtn.textContent = '✅ Promise Locked In';
+        promiseStatus.innerHTML = `Promise status: <strong>Locked In 🌙</strong> — Aayushri promised to head to sleep around <strong>${time}</strong> instead of staying awake all night!`;
+      } else {
+        promiseBtn.textContent = '🤝 I Promise to Sleep';
+        promiseStatus.innerHTML = `Promise status: <strong>Pending</strong> — Aayushri hasn’t locked in her sleep promise yet!`;
+      }
+    });
+
+    bedtimeSelect.addEventListener('change', () => {
+      if (promised) {
+        promiseStatus.innerHTML = `Promise status: <strong>Locked In 🌙</strong> — Updated sleep target to <strong>${bedtimeSelect.value}</strong>.`;
+      }
+    });
+  </script>
+</body>
+</html>

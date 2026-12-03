@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aayushri ✨ | From Harsh</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Canvas Confetti for celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#fff5f7',
+              100: '#ffe3ea',
+              200: '#ffc6d5',
+              300: '#ff9bb5',
+              400: '#ff648e',
+              500: '#f43f72',
+              600: '#e11d58',
+            },
+            twilight: {
+              800: '#2d1b4e',
+              900: '#1c1033',
+              950: '#120924',
+            }
+          },
+          animation: {
+            'float': 'float 5s ease-in-out infinite',
+            'float-slow': 'float 7s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'wiggle': 'wiggle 1s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(244, 63, 114, 0.35)' },
+              '50%': { boxShadow: '0 0 38px rgba(244, 63, 114, 0.65)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-2deg)' },
+              '50%': { transform: 'rotate(2deg)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Glassmorphism & Dreamy Sunset Gradient Background */
+    body {
+      background: linear-gradient(135deg, #fff5f7 0%, #fde8ef 35%, #f3e8ff 70%, #ede9fe 100%);
+      color: #271838;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 45px -15px rgba(131, 56, 118, 0.14);
+    }
+
+    .glass-dark {
+      background: linear-gradient(145deg, rgba(36, 20, 66, 0.94), rgba(55, 27, 92, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 25px 50px -12px rgba(28, 16, 51, 0.45);
+    }
+
+    /* Floating Background Particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: driftUp linear infinite;
+    }
+
+    @keyframes driftUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Ice Cream Scoop Animations */
+    .scoop-transition {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bite-pop {
+      animation: bitePop 0.35s ease-out;
+    }
+
+    @keyframes bitePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.08) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Floating Heart Popups */
+    .floating-toast {
+      animation: floatFade 2.2s ease-out forwards;
+    }
+
+    @keyframes floatFade {
+      0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+      20% { opacity: 1; transform: translateY(0px) scale(1); }
+      80% { opacity: 1; transform: translateY(-18px) scale(1); }
+      100% { opacity: 0; transform: translateY(-32px) scale(0.95); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-200 selection:text-blush-900 relative">
+
+  <!-- Ambient Floating Particles Container -->
+  <div id="ambient-particles" aria-hidden="true"></div>
+
+  <!-- Top Subtle Floating Nav -->
+  <header class="sticky top-3 z-40 px-4">
+    <nav class="max-w-3xl mx-auto glass-card rounded-full px-5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-medium text-purple-950/80">
+      <a href="#top" class="font-serif italic font-bold text-base sm:text-lg text-blush-600 flex items-center gap-1.5">
+        <span>✨</span> Aayushri
+      </a>
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="#story" class="hover:text-blush-600 transition-colors">Our Story</a>
+        <a href="#icecream" class="hover:text-blush-600 transition-colors">Ice Cream 🍦</a>
+        <a href="#sleep" class="hover:text-blush-600 transition-colors">Sleep Promise 🌙</a>
+        <a href="#note" class="hover:text-blush-600 transition-colors">From Harsh</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-16 sm:space-y-24">
+
+    <!-- 1. HERO SECTION -->
+    <section class="text-center pt-6 sm:pt-12">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 text-blush-600 text-xs sm:text-sm font-semibold shadow-sm mb-6 animate-float">
+        <span>🌸</span> Specially crafted for Aayushri Choudari
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-purple-950 leading-tight mb-5">
+        Hey <span class="text-transparent bg-clip-text bg-gradient-to-r from-blush-500 via-pink-500 to-purple-600">Aayushri Choudari</span> ✨
+      </h1>
+
+      <p class="max-w-xl mx-auto text-base sm:text-lg text-purple-900/75 leading-relaxed mb-8">
+        Just a little corner on the internet dedicated to my favorite person to talk to every single day. No big reason—except you deserve something sweet today.
+      </p>
+
+      <!-- Compliment Centerpiece Card -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-36 h-36 bg-blush-200/50 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -left-10 w-36 h-36 bg-purple-200/50 rounded-full blur-2xl pointer-events-none"></div>
+
+        <p class="text-xs uppercase tracking-widest text-blush-500 font-bold mb-3">Daily Reminder #1</p>
+        <blockquote class="font-serif italic text-2xl sm:text-4xl font-semibold text-purple-950 leading-snug mb-6">
+          “You are beautiful, and you know that as well.”
+        </blockquote>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="blush-btn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gradient-to-r from-blush-500 to-pink-500 hover:from-blush-600 hover:to-pink-600 text-white font-semibold shadow-lg shadow-blush-500/30 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Tap if you agree (or are blushing)</span>
+            <span>😌✨</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Compliment Reaction Box -->
+        <div id="compliment-display" class="min-h-[2.25rem] mt-4 flex items-center justify-center">
+          <span class="text-xs sm:text-sm text-purple-800/60 italic">Go ahead, tap the button—don't be shy!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE 9-YEAR STORY & 6-7 HOUR MARATHON -->
+    <section id="story" class="scroll-mt-24 space-y-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-widest text-purple-600">Plot Twist of the Year</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">
+          9 Years Later &amp; Zero Awkwardness
+        </h2>
+        <p class="text-sm sm:text-base text-purple-900/75 mt-2">
+          Funny how life works—we barely even spoke back then, and now talking to you is the best part of my day.
+        </p>
+      </div>
+
+      <!-- Timeline Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card 1 -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4">
+              🕰️
+            </div>
+            <span class="text-xs font-bold text-purple-500 uppercase tracking-wider">9 Years Ago</span>
+            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 mb-2">Strangers Who Knew Each Other</h3>
+            <p class="text-sm text-purple-900/75 leading-relaxed">
+              We were "friends" 9 years ago, even though we literally never even talked back then. Just two people passing by in the same chapter.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-purple-100 text-xs font-semibold text-purple-600">
+            Status: Practically silent 🤫
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between border-2 border-blush-300/80 hover:-translate-y-1 transition-transform duration-300 relative">
+          <div class="absolute -top-3 right-5 bg-gradient-to-r from-blush-500 to-pink-500 text-white text-[11px] font-bold px-3 py-0.5 rounded-full shadow">
+            Iconic Moment 🔥
+          </div>
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center text-xl mb-4">
+              📞
+            </div>
+            <span class="text-xs font-bold text-blush-500 uppercase tracking-wider">The Reconnection</span>
+            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 mb-2">The 6–7 Hour Marathon</h3>
+            <p class="text-sm text-purple-900/75 leading-relaxed">
+              After all those years, we finally started talking—and somehow talked for <strong>almost 6 to 7 hours straight</strong> on our very first real catch-up!
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-blush-100 text-xs font-semibold text-blush-600">
+            Vibe match: 1000/10 ⚡
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl mb-4">
+              💬
+            </div>
+            <span class="text-xs font-bold text-pink-500 uppercase tracking-wider">Right Now</span>
+            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1 mb-2">Every Single Day</h3>
+            <p class="text-sm text-purple-900/75 leading-relaxed">
+              From not talking at all 9 years ago to talking every single day now. Honestly, catching up with you has easily become my favorite routine.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-pink-100 text-xs font-semibold text-pink-600">
+            Streak: Unbroken ✨
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Vibe Check Stats Bar -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-purple-950">Our Official Vibe Check</h3>
+            <p class="text-xs sm:text-sm text-purple-800/70">Tap any stat to verify the math</p>
+          </div>
+          <button
+            id="vibe-boost-btn"
+            type="button"
+            class="self-start sm:self-auto px-4 py-2 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-bold transition-colors cursor-pointer"
+          >
+            ✨ Recalculate Chemistry
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+          <div class="p-4 rounded-2xl bg-white/70 border border-purple-100">
+            <div class="text-2xl sm:text-3xl font-extrabold text-blush-600">9 Yrs</div>
+            <div class="text-xs font-medium text-purple-900/70 mt-1">In the Making</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 border border-purple-100">
+            <div class="text-2xl sm:text-3xl font-extrabold text-purple-700">6–7 Hrs</div>
+            <div class="text-xs font-medium text-purple-900/70 mt-1">First Real Talk</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 border border-purple-100">
+            <div class="text-2xl sm:text-3xl font-extrabold text-pink-600">24/7</div>
+            <div class="text-xs font-medium text-purple-900/70 mt-1">Daily Chats</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 border border-purple-100">
+            <div id="chemistry-score" class="text-2xl sm:text-3xl font-extrabold text-amber-500">100%</div>
+            <div class="text-xs font-medium text-purple-900/70 mt-1">Effortless Vibe</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE ICE CREAM TREAT MAKER -->
+    <section id="icecream" class="scroll-mt-24">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2">
+            🍨 Virtual Ice Cream Parlor
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950">
+            Eat Your Ice Cream, Aayushri!
+          </h2>
+          <p class="text-sm sm:text-base text-purple-900/75 mt-2">
+            Since you love ice cream so much, Harsh made you a custom cone. Build your dream scoops, add toppings, and actually eat it!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: Controls -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Step 1: Scoops -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <label class="text-sm font-bold text-purple-950">1. Pick Your Flavors (Up to 3 Scoops)</label>
+                <button id="clear-scoops-btn" type="button" class="text-xs text-blush-600 hover:underline font-semibold cursor-pointer">
+                  Reset Cone
+                </button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="flavor-buttons">
+                <button type="button" data-flavor="Strawberry" data-color="#ff85a1" data-highlight="#ffb3c6" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-pink-50 border border-pink-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
+                  <span class="w-5 h-5 rounded-full bg-[#ff85a1] shrink-0 border border-white shadow-inner"></span>
+                  <span class="text-xs font-bold text-purple-950">Strawberry</span>
+                </button>
+                <button type="button" data-flavor="Chocolate" data-color="#6f4e37" data-highlight="#9c6f4f" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-amber-50 border border-amber-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
+                  <span class="w-5 h-5 rounded-full bg-[#6f4e37] shrink-0 border border-white shadow-inner"></span>
+                  <span class="text-xs font-bold text-purple-950">Chocolate</span>
+                </button>
+                <button type="button" data-flavor="Vanilla Bean" data-color="#fff8e7" data-highlight="#ffffff" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-yellow-50 border border-yellow-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
+                  <span class="w-5 h-5 rounded-full bg-[#fff3d1] shrink-0 border border-amber-200 shadow-inner"></span>
+                  <span class="text-xs font-bold text-purple-950">Vanilla</span>
+                </button>
+                <button type="button" data-flavor="Alphonso Mango" data-color="#ffb703" data-highlight="#ffd166" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-orange-50 border border-orange-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
+                  <span class="w-5 h-5 rounded-full bg-[#ffb703] shrink-0 border border-white shadow-inner"></span>
+                  <span class="text-xs font-bold text-purple-950">Mango</span>
+                </button>
+                <button type="button" data-flavor="Butterscotch" data-color="#e09f3e" data-highlight="#f4c06d" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-amber-50 border border-amber-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
+                  <span class="w-5 h-5 rounded-full bg-[#e09f3e] shrink-0 border border-white shadow-inner"></span>
+                  <span class="text-xs font-bold text-purple-950">Butterscotch</span>
+                </button>
+                <button type="button" data-flavor="Mint Choco" data-color="#7ae582" data-highlight="#aef6b4" class="flavor-btn p-2.5 rounded-2xl bg-white/80 hover:bg-emerald-50 border border-emerald-200 text-left flex items-center gap-2.5 transition-all active:scale-95 cursor-pointer shadow-sm">
+                  <span class="w-5 h-5 rounded-full bg-[#7ae582] shrink-0 border border-white shadow-inner"></span>
+                  <span class="text-xs font-bold text-purple-950">Mint Choco</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Toppings -->
+            <div>
+              <label class="block text-sm font-bold text-purple-950 mb-2.5">2. Add Extra Sweetness</label>
+              <div class="flex flex-wrap gap-2" id="topping-buttons">
+                <button type="button" data-topping="sprinkles" class="topping-btn px-3.5 py-2 rounded-full bg-white/80 border border-purple-200 text-xs font-bold text-purple-900 hover:bg-blush-50 transition-all cursor-pointer">
+                  🌈 Rainbow Sprinkles
+                </button>
+                <button type="button" data-topping="chocochips" class="topping-btn px-3.5 py-2 rounded-full bg-white/80 border border-purple-200 text-xs font-bold text-purple-900 hover:bg-blush-50 transition-all cursor-pointer">
+                  🍫 Choco Chips
+                </button>
+                <button type="button" data-topping="cherry" class="topping-btn px-3.5 py-2 rounded-full bg-white/80 border border-purple-200 text-xs font-bold text-purple-900 hover:bg-blush-50 transition-all cursor-pointer">
+                  🍒 Cherry on Top
+                </button>
+                <button type="button" data-topping="caramel" class="topping-btn px-3.5 py-2 rounded-full bg-white/80 border border-purple-200 text-xs font-bold text-purple-900 hover:bg-blush-50 transition-all cursor-pointer">
+                  🍯 Caramel Drizzle
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Eat Action -->
+            <div class="pt-2">
